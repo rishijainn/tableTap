@@ -10,6 +10,23 @@ interface AnalyticsProps {
   selectedHotel: string | null;
 }
 
+interface OrderItem {
+  item_id: string;
+  name: string;
+  quantity: number;
+  price: number;
+}
+
+interface DatabaseOrder {
+  id: string;
+  hotel_id: string;
+  table_number: number;
+  items: any; // Json type from Supabase
+  total_price: number;
+  status: string;
+  created_at: string;
+}
+
 interface AnalyticsData {
   totalOrders: number;
   totalRevenue: number;
@@ -70,7 +87,7 @@ export const Analytics = ({ selectedHotel }: AnalyticsProps) => {
 
     try {
       // Fetch orders within date range
-      const { data: orders, error } = await supabase
+      const { data: ordersData, error } = await supabase
         .from("orders")
         .select("*")
         .eq("hotel_id", selectedHotel)
@@ -79,15 +96,17 @@ export const Analytics = ({ selectedHotel }: AnalyticsProps) => {
 
       if (error) throw error;
 
+      const orders = ordersData as DatabaseOrder[] || [];
+
       // Calculate basic metrics
-      const totalOrders = orders?.length || 0;
-      const totalRevenue = orders?.reduce((sum, order) => sum + order.total_price, 0) || 0;
+      const totalOrders = orders.length;
+      const totalRevenue = orders.reduce((sum, order) => sum + order.total_price, 0);
       const averageOrderValue = totalOrders > 0 ? totalRevenue / totalOrders : 0;
-      const pendingOrders = orders?.filter(order => order.status === "pending").length || 0;
+      const pendingOrders = orders.filter(order => order.status === "pending").length;
 
       // Calculate daily stats
       const dailyStatsMap = new Map();
-      orders?.forEach(order => {
+      orders.forEach(order => {
         const date = new Date(order.created_at).toISOString().split('T')[0];
         if (!dailyStatsMap.has(date)) {
           dailyStatsMap.set(date, { date, orders: 0, revenue: 0 });
@@ -103,8 +122,9 @@ export const Analytics = ({ selectedHotel }: AnalyticsProps) => {
 
       // Calculate popular items
       const itemCountMap = new Map();
-      orders?.forEach(order => {
-        order.items.forEach((item: any) => {
+      orders.forEach(order => {
+        const items = Array.isArray(order.items) ? order.items : [];
+        items.forEach((item: OrderItem) => {
           const key = item.name;
           if (!itemCountMap.has(key)) {
             itemCountMap.set(key, { name: key, count: 0, revenue: 0 });

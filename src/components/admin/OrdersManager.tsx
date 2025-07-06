@@ -8,16 +8,28 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
+interface OrderItem {
+  item_id: string;
+  name: string;
+  quantity: number;
+  price: number;
+}
+
 interface Order {
   id: string;
   hotel_id: string;
   table_number: number;
-  items: Array<{
-    item_id: string;
-    name: string;
-    quantity: number;
-    price: number;
-  }>;
+  items: OrderItem[];
+  total_price: number;
+  status: string;
+  created_at: string;
+}
+
+interface DatabaseOrder {
+  id: string;
+  hotel_id: string;
+  table_number: number;
+  items: any; // Json type from Supabase
   total_price: number;
   status: string;
   created_at: string;
@@ -77,7 +89,12 @@ export const OrdersManager = ({ selectedHotel }: OrdersManagerProps) => {
         variant: "destructive",
       });
     } else {
-      setOrders(data || []);
+      // Convert DatabaseOrder[] to Order[] by properly casting items
+      const formattedOrders: Order[] = (data as DatabaseOrder[] || []).map(order => ({
+        ...order,
+        items: Array.isArray(order.items) ? order.items as OrderItem[] : []
+      }));
+      setOrders(formattedOrders);
     }
     setLoading(false);
   };
