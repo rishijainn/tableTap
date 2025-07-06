@@ -9,7 +9,106 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      [_ in never]: never
+      hotels: {
+        Row: {
+          created_at: string
+          id: string
+          location: string
+          name: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          location: string
+          name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          location?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      menus: {
+        Row: {
+          available: boolean
+          category: string
+          created_at: string
+          description: string | null
+          hotel_id: string
+          id: string
+          name: string
+          price: number
+        }
+        Insert: {
+          available?: boolean
+          category: string
+          created_at?: string
+          description?: string | null
+          hotel_id: string
+          id?: string
+          name: string
+          price: number
+        }
+        Update: {
+          available?: boolean
+          category?: string
+          created_at?: string
+          description?: string | null
+          hotel_id?: string
+          id?: string
+          name?: string
+          price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "menus_hotel_id_fkey"
+            columns: ["hotel_id"]
+            isOneToOne: false
+            referencedRelation: "hotels"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          created_at: string
+          hotel_id: string
+          id: string
+          items: Json
+          status: string
+          table_number: number
+          total_price: number
+        }
+        Insert: {
+          created_at?: string
+          hotel_id: string
+          id?: string
+          items: Json
+          status?: string
+          table_number: number
+          total_price: number
+        }
+        Update: {
+          created_at?: string
+          hotel_id?: string
+          id?: string
+          items?: Json
+          status?: string
+          table_number?: number
+          total_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_hotel_id_fkey"
+            columns: ["hotel_id"]
+            isOneToOne: false
+            referencedRelation: "hotels"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
