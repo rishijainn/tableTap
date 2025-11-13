@@ -99,7 +99,7 @@ export const OrdersManager = ({ selectedHotel }: OrdersManagerProps) => {
     setLoading(false);
   };
 
-  const updateOrderStatus = async (orderId: string, newStatus: string) => {
+  const updateOrderStatus = async (orderId: string, newStatus: "pending" | "preparing" | "ready" | "completed" | "cancelled") => {
     const { error } = await supabase
       .from("orders")
       .update({ status: newStatus })
@@ -124,11 +124,11 @@ export const OrdersManager = ({ selectedHotel }: OrdersManagerProps) => {
     switch (status) {
       case "pending":
         return "secondary";
-      case "in_progress":
+      case "preparing":
         return "default";
       case "ready":
         return "outline";
-      case "served":
+      case "completed":
         return "default";
       case "cancelled":
         return "destructive";
@@ -141,11 +141,11 @@ export const OrdersManager = ({ selectedHotel }: OrdersManagerProps) => {
     switch (status) {
       case "pending":
         return <Clock className="h-4 w-4" />;
-      case "in_progress":
+      case "preparing":
         return <RefreshCw className="h-4 w-4" />;
       case "ready":
         return <CheckCircle className="h-4 w-4" />;
-      case "served":
+      case "completed":
         return <CheckCircle className="h-4 w-4" />;
       case "cancelled":
         return <XCircle className="h-4 w-4" />;
@@ -183,9 +183,9 @@ export const OrdersManager = ({ selectedHotel }: OrdersManagerProps) => {
             <SelectContent>
               <SelectItem value="all">All Orders</SelectItem>
               <SelectItem value="pending">Pending</SelectItem>
-              <SelectItem value="in_progress">In Progress</SelectItem>
+              <SelectItem value="preparing">Preparing</SelectItem>
               <SelectItem value="ready">Ready</SelectItem>
-              <SelectItem value="served">Served</SelectItem>
+              <SelectItem value="completed">Completed</SelectItem>
               <SelectItem value="cancelled">Cancelled</SelectItem>
             </SelectContent>
           </Select>
@@ -238,14 +238,14 @@ export const OrdersManager = ({ selectedHotel }: OrdersManagerProps) => {
                   {order.status === "pending" && (
                     <Button
                       size="sm"
-                      onClick={() => updateOrderStatus(order.id, "in_progress")}
+                      onClick={() => updateOrderStatus(order.id, "preparing")}
                       className="flex-1"
                     >
                       Start Preparing
                     </Button>
                   )}
                   
-                  {order.status === "in_progress" && (
+                  {order.status === "preparing" && (
                     <Button
                       size="sm"
                       onClick={() => updateOrderStatus(order.id, "ready")}
@@ -258,14 +258,14 @@ export const OrdersManager = ({ selectedHotel }: OrdersManagerProps) => {
                   {order.status === "ready" && (
                     <Button
                       size="sm"
-                      onClick={() => updateOrderStatus(order.id, "served")}
+                      onClick={() => updateOrderStatus(order.id, "completed")}
                       className="flex-1"
                     >
-                      Mark Served
+                      Mark Completed
                     </Button>
                   )}
                   
-                  {["pending", "in_progress"].includes(order.status) && (
+                  {["pending", "preparing"].includes(order.status) && (
                     <Button
                       size="sm"
                       variant="destructive"

@@ -142,7 +142,7 @@ const CustomerMenu = () => {
         price: item.price
       })),
       total_price: getTotalPrice(),
-      status: "pending"
+      status: "pending" as const
     };
 
     const { error } = await supabase
