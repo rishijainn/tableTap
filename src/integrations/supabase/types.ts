@@ -14,7 +14,106 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      hotels: {
+        Row: {
+          created_at: string
+          id: string
+          location: string | null
+          name: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          location?: string | null
+          name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          location?: string | null
+          name?: string
+        }
+        Relationships: []
+      }
+      menus: {
+        Row: {
+          available: boolean
+          category: string
+          created_at: string
+          description: string | null
+          hotel_id: string
+          id: string
+          name: string
+          price: number
+        }
+        Insert: {
+          available?: boolean
+          category: string
+          created_at?: string
+          description?: string | null
+          hotel_id: string
+          id?: string
+          name: string
+          price: number
+        }
+        Update: {
+          available?: boolean
+          category?: string
+          created_at?: string
+          description?: string | null
+          hotel_id?: string
+          id?: string
+          name?: string
+          price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "menus_hotel_id_fkey"
+            columns: ["hotel_id"]
+            isOneToOne: false
+            referencedRelation: "hotels"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          created_at: string
+          hotel_id: string
+          id: string
+          items: Json
+          status: Database["public"]["Enums"]["order_status"]
+          table_number: number
+          total_price: number
+        }
+        Insert: {
+          created_at?: string
+          hotel_id: string
+          id?: string
+          items: Json
+          status?: Database["public"]["Enums"]["order_status"]
+          table_number: number
+          total_price: number
+        }
+        Update: {
+          created_at?: string
+          hotel_id?: string
+          id?: string
+          items?: Json
+          status?: Database["public"]["Enums"]["order_status"]
+          table_number?: number
+          total_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_hotel_id_fkey"
+            columns: ["hotel_id"]
+            isOneToOne: false
+            referencedRelation: "hotels"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +122,12 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      order_status:
+        | "pending"
+        | "preparing"
+        | "ready"
+        | "completed"
+        | "cancelled"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +254,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      order_status: ["pending", "preparing", "ready", "completed", "cancelled"],
+    },
   },
 } as const
