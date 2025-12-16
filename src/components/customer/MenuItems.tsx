@@ -27,7 +27,7 @@ export const MenuItems = ({ items, onAddToCart }: MenuItemsProps) => {
                 <CardDescription className="mt-2">{item.description}</CardDescription>
               </div>
               <div className="text-xl font-bold text-green-600 ml-4">
-                ${item.price.toFixed(2)}
+                ₹{item.price.toFixed(2)}
               </div>
             </div>
           </CardHeader>

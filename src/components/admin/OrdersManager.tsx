@@ -221,7 +221,7 @@ export const OrdersManager = ({ selectedHotel }: OrdersManagerProps) => {
                     {order.items.map((item, index) => (
                       <div key={index} className="flex justify-between text-sm">
                         <span>{item.quantity}x {item.name}</span>
-                        <span>${(item.price * item.quantity).toFixed(2)}</span>
+                        <span>₹{(item.price * item.quantity).toFixed(2)}</span>
                       </div>
                     ))}
                   </div>
@@ -230,7 +230,7 @@ export const OrdersManager = ({ selectedHotel }: OrdersManagerProps) => {
                 <div className="border-t pt-2">
                   <div className="flex justify-between font-bold">
                     <span>Total:</span>
-                    <span>${order.total_price.toFixed(2)}</span>
+                    <span>₹{order.total_price.toFixed(2)}</span>
                   </div>
                 </div>
 

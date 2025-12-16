@@ -250,7 +250,7 @@ export const MenusManager = ({ selectedHotel }: MenusManagerProps) => {
                 />
               </div>
               <div>
-                <Label htmlFor="price">Price ($)</Label>
+                <Label htmlFor="price">Price (₹)</Label>
                 <Input
                   id="price"
                   type="number"
@@ -327,7 +327,7 @@ export const MenusManager = ({ selectedHotel }: MenusManagerProps) => {
                   </div>
                 </div>
                 <div className="text-lg font-bold text-green-600">
-                  ${item.price.toFixed(2)}
+                  ₹{item.price.toFixed(2)}
                 </div>
               </div>
             </CardHeader>

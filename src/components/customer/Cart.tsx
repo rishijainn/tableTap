@@ -47,7 +47,7 @@ export const Cart = ({ isOpen, onClose, items, onUpdateQuantity, totalPrice, onP
                   <div key={item.id} className="flex items-center justify-between p-4 border rounded-lg">
                     <div className="flex-1">
                       <h3 className="font-medium">{item.name}</h3>
-                      <p className="text-green-600 font-semibold">${item.price.toFixed(2)}</p>
+                      <p className="text-green-600 font-semibold">₹{item.price.toFixed(2)}</p>
                     </div>
                     
                     <div className="flex items-center space-x-2">
@@ -87,7 +87,7 @@ export const Cart = ({ isOpen, onClose, items, onUpdateQuantity, totalPrice, onP
             <div className="border-t pt-4 space-y-4">
               <div className="flex justify-between items-center text-xl font-bold">
                 <span>Total:</span>
-                <span>${totalPrice.toFixed(2)}</span>
+                <span>₹{totalPrice.toFixed(2)}</span>
               </div>
               
               <Button 
